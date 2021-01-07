@@ -201,7 +201,7 @@ _class_ `discord.ext.slash.`**`Option`**(`description`, `type`=[`STRING`](#STRIN
 <br/>The name of the option, if it needs to be different from the function argument name.
 #### `default`
 * **`default`** ([`bool`][bool])
-<br/>If `True`, this is the first option suggested to users to fill in. Only one option can be `default`. This defaults to `False`.
+<br/>No idea what this does. [It doesn't work anyway.](https://github.com/discord/discord-api-docs/issues/2393) This library will receive an update when this option becomes functional.
 #### `required`
 * **`required`** ([`bool`][bool])
 <br/>If `True`, failing to specify this option will result in the command not being invoked by Discord. This defaults to `False`.
