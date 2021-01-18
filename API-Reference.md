@@ -1,4 +1,3 @@
-# Table of Contents
 - [Functions](#functions)
 - [Classes](#classes)
 	- [`SlashBot`](#slashbot)
@@ -30,6 +29,7 @@
 		- [Constructor Arguments](#constructor-arguments-2)
 		- [Attributes](#attributes-2)
 			- [`coro`](#coro-1)
+			- [`in_addition`](#in_addition)
 			- [`slash`](#slash-1)
 		- [Methods](#methods-2)
 	- [`Option`](#option)
@@ -80,6 +80,14 @@
 			- [`ChannelMessage`](#channelmessage)
 			- [`ChannelMessageWithSource`](#channelmessagewithsource)
 			- [`AcknowledgeWithSource`](#acknowledgewithsource)
+	- [`MessageFlags`](#messageflags)
+			- [`CROSSPOSTED`](#crossposted)
+			- [`IS_CROSSPOST`](#is_crosspost)
+			- [`SUPPRESS_EMBEDS`](#suppress_embeds)
+			- [`SOURCE_MESSAGE_DELETED`](#source_message_deleted)
+			- [`URGENT`](#urgent)
+			- [`HAS_THREAD`](#has_thread)
+			- [`EPHEMERAL`](#ephemeral)
 
 # Functions
 * <span id="cmd"> </span>@`discord.ext.slash.`**`cmd`**(`**kwargs`)
@@ -156,7 +164,7 @@ See [attributes](#attributes-1) for most of them
 <br/>If specified, the command is a guild command for this guild. Otherwise, it is a global command.
 #### `options`
 * **`options`** (Mapping[[`str`][str], [`Option`][opt]])
-<br/>Options that the command takes.
+<br/>Options that the command takes. (Not passable as a parameter.)
 #### `parent`
 * **`parent`** (Optional[[`Group`][grp]])
 <br/>The (sub)command group that contains this command.
@@ -177,7 +185,10 @@ See [attributes](#attributes-2)
 Same as [`Command`][cmd], with the following differences:
 #### `coro`
 * **`coro`** ([coroutine][coro])
-<br/>Required &mdash; The coroutine that is run before any subcommands or commands in subgroups are called. If this returns `False` (not falsy, `False`)
+<br/>Required &mdash; Callback invoked when this group is called. (Base groups cannot currently be called, but it will become possible at some point: [discord-api-docs#2393 (comment)](https://github.com/discord/discord-api-docs/issues/2393#issuecomment-761164588))
+#### `in_addition`
+* **`in_addition`** ([`bool`][bool])
+<br/>If `True`, `coro` is invoked before child commands are. If `False`, `coro` is only invoked when calling the base group.
 #### `slash`
 * **`slash`** (Mapping[[`str`][str], Union[[`Group`][grp], [`Command`][cmd]]])
 <br/>Mapping of name to subcommand/group.
@@ -316,6 +327,28 @@ Possible ways to respond to an interaction.
 #### `AcknowledgeWithSource`
 `5`. Show user input, but do nothing else. Best for regular commands that require no response.
 
+## `MessageFlags`
+Discord [message flags][flags].
+#### `CROSSPOSTED`
+`1 << 0`
+> this message has been published to subscribed channels (via Channel Following)
+#### `IS_CROSSPOST`
+`1 << 1`
+> this message originated from a message in another channel (via Channel Following
+#### `SUPPRESS_EMBEDS`
+`1 << 2`
+> do not include any embeds when serializing this message
+#### `SOURCE_MESSAGE_DELETED`
+`1 << 3`
+> the source message for this crosspost has been deleted (via Channel Following)
+#### `URGENT`
+`1 << 4`
+> this message came from the urgent message system
+#### `HAS_THREAD`
+`1 << 5`. Name provided by `@advaith#9121` (190916650143318016) in the Discord Developers server. Functionality not released yet.
+#### `EPHEMERAL`
+`1 << 6`. This message is only visible to the command-invoking user, and is dismissible by them.
+
 [str]: https://docs.python.org/3/library/stdtypes.html#str
 [int]: https://docs.python.org/3/library/stdtypes.html#int
 [coro]: https://docs.python.org/3/library/asyncio-task.html#coroutine
@@ -336,3 +369,4 @@ Possible ways to respond to an interaction.
 [role]: https://discordpy.readthedocs.io/en/latest/api.html#discord.Role
 [obj]: https://discordpy.readthedocs.io/en/latest/api.html#discord.Object
 [webhook]: https://discordpy.readthedocs.io/en/latest/api.html#discord.Webhook
+[flags]: https://discord.com/developers/docs/resources/channel#message-object-message-flags
