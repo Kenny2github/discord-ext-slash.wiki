@@ -29,7 +29,6 @@
 		- [Constructor Arguments](#constructor-arguments-2)
 		- [Attributes](#attributes-2)
 			- [`coro`](#coro-1)
-			- [`in_addition`](#in_addition)
 			- [`slash`](#slash-1)
 		- [Methods](#methods-2)
 	- [`Option`](#option)
@@ -186,9 +185,6 @@ Same as [`Command`][cmd], with the following differences:
 #### `coro`
 * **`coro`** ([coroutine][coro])
 <br/>Required &mdash; Callback invoked when this group is called. (Base groups cannot currently be called, but it will become possible at some point: [discord-api-docs#2393 (comment)](https://github.com/discord/discord-api-docs/issues/2393#issuecomment-761164588))
-#### `in_addition`
-* **`in_addition`** ([`bool`][bool])
-<br/>If `True`, `coro` is invoked before child commands are. If `False`, `coro` is only invoked when calling the base group.
 #### `slash`
 * **`slash`** (Mapping[[`str`][str], Union[[`Group`][grp], [`Command`][cmd]]])
 <br/>Mapping of name to subcommand/group.
