@@ -109,7 +109,7 @@ All arguments passed to [`discord.ext.commands.Bot`][Bot] are valid as well.
 * **`app_info`** (Optional[[`AppInfo`][AppInfo]])
 <br/>Cached output of [`application_info()`][appl_info]. Might not even be present until [`on_ready`][on_ready] has fired at least once.
 #### `slash`
-* **`slash`** ([`set`]())
+* **`slash`** ([`set`][set])
 <br/>All **top-level** [`Command`][cmd]s and [`Group`][grp]s currently registered *in code*.
 
 ### Methods
